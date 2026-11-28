@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { IMG, PERKS, SERVICES } from '@/content/site'
-import { BRANDS, FAQ, SETTINGS, buildCenters, newsSorted } from '@/content/data'
+import { BRANDS, FAQ, SETTINGS, buildCenters } from '@/content/data'
 import { placeholder, tel } from '@/lib/format'
-import { BrandCard, NewsTile, SecHead } from '@/components/Cards'
+import { BrandCard, SecHead } from '@/components/Cards'
 import { CallButton } from '@/components/Call'
 import { TodayRow } from '@/components/OpenStatus'
 import { Contacts, Faq } from '@/components/Widgets'
@@ -12,7 +12,6 @@ const SVC_LAYOUT = ['wide photo', '', 'ink', 'lime', '', 'wide photo']
 
 export default function HomePage() {
   const centers = buildCenters()
-  const news = newsSorted()
 
   return (
     <>
@@ -89,19 +88,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {news.length >= 3 && (
-        <section className="sec">
-          <div className="wrap">
-            <SecHead eyebrow="Новини та акції" title="Що нового в Альфа Авангард">
-              <Link className="btn btn-white" href="/news">Усі новини <Icon name="arrow-right" weight="bold" /></Link>
-            </SecHead>
-            <div className="news-grid">
-              <NewsTile n={news[0]} variant="big" />
-              {news.slice(1, 5).map((n) => <NewsTile key={n.slug} n={n} />)}
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="sec">
         <div className="wrap faq-wrap">

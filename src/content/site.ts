@@ -112,7 +112,6 @@ export const NAV = [
   ['/', 'Головна'],
   ['/brands', 'Бренди'],
   ['/services', 'Послуги'],
-  ['/news', 'Новини'],
   ['/about', 'Про нас'],
   ['/contacts', 'Контакти'],
 ] as const

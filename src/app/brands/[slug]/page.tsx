@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { BRANDS, getBrand, newsForBrand } from '@/content/data'
+import { BRANDS, getBrand } from '@/content/data'
 import { tel } from '@/lib/format'
-import { NewsTile, SecHead } from '@/components/Cards'
 import { CallButton } from '@/components/Call'
 import { OpenChip } from '@/components/OpenStatus'
 import { Icon } from '@/components/Icon'
@@ -22,7 +21,6 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   const { slug } = await params
   const b = getBrand(slug)
   if (!b) notFound()
-  const news = newsForBrand(slug).slice(0, 3)
   const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('Харків, ' + b.address)}`
   const hours = { weekFrom: b.weekFrom, weekTo: b.weekTo, satFrom: b.satFrom, satTo: b.satTo }
 
@@ -71,14 +69,6 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
           </div>
         </div>
       </section>
-      {news.length > 0 && (
-        <section className="sec">
-          <div className="wrap">
-            <SecHead eyebrow={b.name} title="Новини й пропозиції" />
-            <div className="news-list">{news.map((n) => <NewsTile key={n.slug} n={n} variant="list" />)}</div>
-          </div>
-        </section>
-      )}
     </>
   )
 }

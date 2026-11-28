@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { type Brand, type NewsItem, brandShort, getBrand } from '@/content/data'
+import type { Brand } from '@/content/data'
 import { dayMonth } from '@/lib/format'
 import { Go, Icon } from './Icon'
 
@@ -13,27 +13,6 @@ export function BrandCard({ b }: { b: Brand }) {
       </div>
       <Go />
       <div className="in"><h3>{b.name}</h3><p>{b.line}</p></div>
-    </Link>
-  )
-}
-
-export function NewsTile({ n, variant = 'small' }: { n: NewsItem; variant?: 'small' | 'big' | 'list' }) {
-  const brand = n.brand ? getBrand(n.brand) : null
-  const showExcerpt = variant !== 'small'
-  return (
-    <Link className={`tile photo ncard ${variant === 'big' ? 'n-big' : ''}`} href={`/news/${n.slug}`}>
-      <div className="img-zoom" style={{ backgroundImage: `url('${n.cover}')` }} />
-      <div className="chips">
-        {n.type === 'promo' ? <span className="chip lime"><Icon name="lightning" weight="fill" /> Акція</span> : <span className="chip glass">Новина</span>}
-        {brand && <span className="chip glass">{brandShort(brand)}</span>}
-      </div>
-      <div className="in">
-        <span className="chip glass" style={{ marginBottom: 12 }}>
-          {n.type === 'promo' && n.validUntil ? `до ${dayMonth(n.validUntil)}` : dayMonth(n.publishedAt)}
-        </span>
-        <h3>{n.title}</h3>
-        {showExcerpt && <p>{n.excerpt}</p>}
-      </div>
     </Link>
   )
 }

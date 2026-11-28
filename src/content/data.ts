@@ -1,4 +1,4 @@
-// Усі дані сайту-візитки в одному файлі. Щоб змінити телефон, адресу, новину чи вакансію —
+// Усі дані сайту-візитки в одному файлі. Щоб змінити телефон, адресу чи вакансію —
 // відредагуйте цей файл і перезберіть сайт (npm run build).
 import { IMG } from './site'
 
@@ -19,18 +19,6 @@ export type Brand = {
   weekTo: number
   satFrom: number
   satTo: number
-}
-
-export type NewsItem = {
-  slug: string
-  type: 'news' | 'promo'
-  brand?: string // slug бренду; порожньо — для всіх
-  title: string
-  excerpt: string
-  body: string[] // абзаци
-  cover: string
-  publishedAt: string
-  validUntil?: string
 }
 
 export type Job = { title: string; where: string; salary: string; tags: string[] }
@@ -92,29 +80,9 @@ export const JOBS: Job[] = [
   { title: 'Автослюсар-діагност', where: 'Jeep', salary: 'за домовленістю', tags: ['Повний день', 'Офіційно'] },
 ]
 
-export const NEWS: NewsItem[] = [
-  { slug: 'zymova-perevirka', type: 'promo', title: 'Зимова перевірка авто', cover: IMG.tire, publishedAt: '2026-11-20', validUntil: '2026-12-31',
-    excerpt: 'Перевіримо акумулятор, гальма, рідини, світло та шини перед морозами.',
-    body: ["До кінця грудня запрошуємо на зимову перевірку автомобіля. Майстри перевірять ключові вузли й дадуть рекомендації — без нав'язування робіт.", 'Запишіться за телефоном сервісного центру.'] },
-  { slug: 'test-draiv-vdoma', type: 'news', title: 'Тест-драйв тепер приїжджає до вас', cover: IMG.interior, publishedAt: '2026-11-12',
-    excerpt: 'Оберіть модель і час — менеджер привезе автомобіль до дому чи офісу.',
-    body: ['Ми запустили виїзні тест-драйви по Харкову. Оберіть модель, зручний час і адресу — і пройдіть маршрут, яким їздите щодня.'] },
-  { slug: 'jeep-offroad-den', type: 'news', brand: 'jeep', title: 'Jeep Off-road день для власників', cover: IMG.jeep2, publishedAt: '2026-10-30',
-    excerpt: 'Збираємо власників Jeep на позашляховий маршрут з інструкторами.',
-    body: ['Запрошуємо власників Jeep на позашляховий маршрут під Харковом. Інструктори покажуть, на що здатен ваш автомобіль.'] },
-  { slug: 'lizyng-dlia-biznesu', type: 'promo', title: 'Лізинг для ФОП і компаній', cover: IMG.vans, publishedAt: '2026-10-18', validUntil: '2027-01-31',
-    excerpt: 'Комерційні автомобілі для вашої справи — з вигідними умовами фінансування.',
-    body: ['Разом з лізинговими партнерами пропонуємо програми для ФОП і компаній. Деталі — у відділі корпоративних продажів.'] },
-  { slug: 'zona-vidpochynku', type: 'news', title: 'Оновили клієнтський лаунж', cover: IMG.coffee, publishedAt: '2026-10-05',
-    excerpt: 'Нові меблі, швидкий Wi-Fi і кавова станція — чекати на авто ще комфортніше.',
-    body: ['Ми оновили зону відпочинку для клієнтів: нові меблі, робочі місця з розетками, швидкий Wi-Fi та кавова станція.'] },
-]
-
 // ---------- helpers ----------
 export const brandShort = (b: Brand) => b.short || b.name
 export const getBrand = (slug: string) => BRANDS.find((b) => b.slug === slug)
-export const newsSorted = () => [...NEWS].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-export const newsForBrand = (slug: string) => newsSorted().filter((n) => !n.brand || n.brand === slug)
 
 /** Групує бренди за адресою → автоцентри */
 export function buildCenters() {
