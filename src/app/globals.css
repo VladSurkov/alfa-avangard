@@ -58,11 +58,63 @@ a:hover > .circle.go, button:hover > .circle.go, .tile:hover .circle.go { transf
 .hdr-r { display: flex; gap: 8px; align-items: center; }
 .hdr-r .circle { width: 48px; height: 48px; font-size: 20px; background: var(--bg); color: var(--ink); }
 .hdr-r .btn { height: 48px; }
-.burger { display: none; }
-.mnav { display: none; position: fixed; inset: 0; z-index: 39; background: var(--ink); color: #fff; padding: 110px 28px 28px; flex-direction: column; gap: 4px; }
-.mnav.open { display: flex; }
-.mnav a { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; padding: 8px 0; }
-.mnav .btn { margin-top: auto; }
+/* ---------- burger: три лінії, що перетворюються на хрестик ---------- */
+.burger { display: none; position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); flex: none; transition: background .35s ease, transform .2s; }
+.burger:active { transform: scale(.94); }
+.burger span { position: absolute; left: 15px; right: 15px; height: 2px; border-radius: 2px; background: var(--lime); transition: transform .45s cubic-bezier(.7,0,.2,1), opacity .25s, background .35s, top .45s cubic-bezier(.7,0,.2,1); }
+.burger span:nth-child(1) { top: 17px; }
+.burger span:nth-child(2) { top: 23px; }
+.burger span:nth-child(3) { top: 29px; }
+.burger.is-open { background: var(--lime); }
+.burger.is-open span { background: var(--ink); top: 23px; }
+.burger.is-open span:nth-child(1) { transform: rotate(45deg); }
+.burger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+.burger.is-open span:nth-child(3) { transform: rotate(-45deg); }
+
+/* шапка над відкритим меню: темна «скляна» капсула, логотип стає білим */
+.hdr { z-index: 60; }
+.hdr-in { transition: background .4s ease, box-shadow .4s ease; }
+.hdr .logo { transition: filter .4s ease; }
+.hdr.is-open .hdr-in { background: rgba(255,255,255,.07); box-shadow: none; backdrop-filter: blur(12px); }
+.hdr.is-open .logo { filter: brightness(0) invert(1); }
+
+/* ---------- мобільне меню ---------- */
+.mnav {
+  position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  padding: 104px 20px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto;
+  color: #fff; background: radial-gradient(120% 60% at 100% 0%, rgba(210,245,75,.14), transparent 60%), var(--ink);
+  clip-path: circle(0 at calc(100% - 44px) 44px); visibility: hidden;
+  transition: clip-path .6s cubic-bezier(.7,0,.2,1), visibility 0s linear .6s;
+}
+.mnav.open { clip-path: circle(150% at calc(100% - 44px) 44px); visibility: visible; transition: clip-path .7s cubic-bezier(.7,0,.2,1), visibility 0s; }
+.mnav-links { display: flex; flex-direction: column; }
+.mnav-links a {
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px;
+  padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,.09);
+  opacity: 0; transform: translateY(18px); transition: opacity .3s, transform .3s, color .2s;
+}
+.mnav.open .mnav-links a { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1), color .2s; transition-delay: calc(.18s + var(--i) * .05s); }
+.mnav-n { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.4); font-variant-numeric: tabular-nums; }
+.mnav-t { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+.mnav-links a i { font-size: 20px; color: rgba(255,255,255,.35); transition: transform .3s, color .2s; }
+.mnav-links a:active i, .mnav-links a:hover i { transform: translate(2px,-2px); color: var(--lime); }
+.mnav-links a.on .mnav-t, .mnav-links a.on .mnav-n { color: var(--lime); }
+.mnav-links a.on i { color: var(--lime); }
+.mnav-card {
+  display: grid; gap: 6px; padding: 22px; border-radius: 24px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+  opacity: 0; transform: translateY(24px); transition: opacity .3s, transform .3s;
+}
+.mnav.open .mnav-card { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(.18s + var(--i) * .05s); }
+.mnav-label { font-size: 13px; color: rgba(255,255,255,.5); }
+.mnav-phone { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.mnav-hours { font-size: 13px; color: rgba(255,255,255,.5); display: flex; align-items: center; gap: 6px; }
+.mnav-call { margin-top: 12px; width: 100%; }
+body.menu-open { overflow: hidden; }
+body.menu-open .fab { opacity: 0; transform: translateY(20px); pointer-events: none; }
+.fab { transition: opacity .3s, transform .3s; }
+@media (prefers-reduced-motion: reduce) {
+  .mnav, .mnav.open, .mnav-links a, .mnav-card, .burger span { transition: none !important; }
+}
 
 /* ---------- Tiles (bento) ---------- */
 .tile { background: var(--tile); border-radius: var(--r); padding: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
