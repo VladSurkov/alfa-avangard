@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Onest } from 'next/font/google'
 import '@phosphor-icons/web/duotone'
 import '@phosphor-icons/web/bold'
@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   title: { default: 'Альфа Авангард — офіційний дилер Stellantis у Харкові', template: '%s — Альфа Авангард' },
   description: 'Peugeot, Citroën, Opel, DS та Jeep у Харкові: тест-драйв, офіційний сервіс, кредит і страхування в трьох автоцентрах.',
 }
+
+// колір панелей браузера на телефоні (Safari/Chrome) — під тон фону сайту
+export const viewport: Viewport = { themeColor: '#ecede8' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
