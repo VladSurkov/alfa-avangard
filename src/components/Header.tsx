@@ -9,7 +9,7 @@ import { tel } from '@/lib/format'
 import { CallButton } from './Call'
 import { Icon } from './Icon'
 
-const MOBILE_NAV = [...NAV, ['/careers', 'Вакансії']] as const
+const MOBILE_NAV = NAV
 
 export function Header({ phone }: { phone: string }) {
   const path = usePathname()
