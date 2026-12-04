@@ -21,7 +21,7 @@ export default function HomePage() {
             <div className="img-zoom" style={{ backgroundImage: `url('${IMG.showroom}')` }} />
             <div className="in">
               <span className="chip glass"><Icon name="seal-check" weight="fill" /> Офіційний дилер Stellantis · Харків</span>
-              <h1>П&apos;ять брендів. Три центри. <em>Один</em> сервіс.</h1>
+              <h1>П&apos;ять брендів. Два центри. <em>Один</em> сервіс.</h1>
               <p>Peugeot, Citroën, Opel, DS і Jeep — обирайте, тестуйте, обслуговуйте. Ми поруч на кожному кілометрі.</p>
               <div className="acts">
                 <a className="btn btn-lime" href="#brands">Обрати бренд <Icon name="arrow-down" weight="bold" /></a>

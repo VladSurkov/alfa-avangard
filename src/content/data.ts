@@ -60,7 +60,7 @@ export const BRANDS: Brand[] = [
     phones: [{ label: 'Продаж', number: '(068) 766-55-77' }, { label: 'Сервіс', number: '(068) 766-55-88' }],
     weekFrom: 9, weekTo: 17, satFrom: 9, satTo: 16 },
   { slug: 'jeep', name: 'Jeep', logo: LOGO('Jeep-D31DalCU.svg'), photo: IMG.jeep,
-    line: 'Свобода їхати туди, де закінчується асфальт.', address: 'вулиця Шевченка, 67',
+    line: 'Свобода їхати туди, де закінчується асфальт.', address: 'Аерокосмічний проспект, 314-Б',
     site: 'https://jeep-kharkiv.com.ua/', email: 'info@jeep-kharkiv.com.ua',
     phones: [{ label: 'Автосалон і сервіс', number: '(067) 006-70-67' }],
     weekFrom: 9, weekTo: 18, satFrom: 9, satTo: 16 },

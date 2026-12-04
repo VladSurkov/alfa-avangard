@@ -5,6 +5,7 @@ import { BRANDS, getBrand } from '@/content/data'
 import { tel } from '@/lib/format'
 import { CallButton } from '@/components/Call'
 import { OpenChip } from '@/components/OpenStatus'
+import { Address } from '@/components/Address'
 import { Icon } from '@/components/Icon'
 
 export const dynamicParams = false
@@ -49,7 +50,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
           <div className="tile">
             <div className="top-row"><div className="ico"><Icon name="map-pin" /></div></div>
             <p style={{ marginTop: 'auto' }}>Адреса</p>
-            <h3>{b.address}</h3>
+            <h3><Address value={b.address} /></h3>
             <a className="btn btn-ink btn-sm" style={{ alignSelf: 'flex-start', marginTop: 16 }} target="_blank" rel="noopener noreferrer" href={route}>Маршрут</a>
           </div>
           <div className="tile ink">

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { tel } from '@/lib/format'
 import { CallButton } from './Call'
+import { Address } from './Address'
 import { Icon } from './Icon'
 
 // ---------- FAQ ----------
@@ -48,7 +49,7 @@ export function Contacts({ centers }: { centers: Center[] }) {
       <div className="cgrid">
         <div className="tile ink">
           <span className="chip lime" style={{ alignSelf: 'flex-start', marginBottom: 16 }}>{c.brands.join(' · ')}</span>
-          <h3>{c.address}</h3>
+          <h3><Address value={c.address} /></h3>
           <p style={{ marginBottom: 14 }}>Харків</p>
           {c.phones.map((p) => (
             <div className="kv" key={p.brand + p.label + p.number}><span>{p.brand} · {p.label}</span><a href={tel(p.number)}>{p.number}</a></div>

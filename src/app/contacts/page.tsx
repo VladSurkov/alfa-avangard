@@ -18,7 +18,7 @@ export default function ContactsPage() {
   ].filter(([, href]) => href) as string[][]
   return (
     <>
-      <PageHead crumb="Контакти" title="Ми завжди на зв'язку" text="Три автоцентри в Харкові та один номер для запису." img={IMG.showroom2} />
+      <PageHead crumb="Контакти" title="Ми завжди на зв'язку" text="Два автоцентри на Аерокосмічному проспекті та один номер для запису." img={IMG.showroom2} />
       <section className="sec" style={{ paddingTop: 14 }}>
         <div className="wrap">
           <Contacts centers={buildCenters()} />

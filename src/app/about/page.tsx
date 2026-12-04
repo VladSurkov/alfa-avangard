@@ -5,19 +5,19 @@ import { placeholder } from '@/lib/format'
 import { PageHead } from '@/components/Cards'
 import { Icon } from '@/components/Icon'
 
-export const metadata: Metadata = { title: 'Про нас', description: 'Команда трьох автоцентрів Альфа Авангард у Харкові.' }
+export const metadata: Metadata = { title: 'Про нас', description: 'Команда двох автоцентрів Альфа Авангард у Харкові.' }
 
 export default function AboutPage() {
   const s = SETTINGS
   const stats = [
     ['lime', 'car', '5', 'брендів під одним дахом'],
-    ['', 'buildings', '3', 'автоцентри в Харкові'],
+    ['', 'buildings', '2', 'автоцентри в Харкові'],
     ['ink', 'users-three', placeholder(s.staff), 'фахівців у команді'],
     ['', 'calendar-star', placeholder(s.years), 'років на ринку'],
   ]
   return (
     <>
-      <PageHead crumb="Про нас" title="Люди, які люблять автомобілі" text="Ми — команда з трьох автоцентрів у Харкові. Продаємо, обслуговуємо й допомагаємо власникам п'яти брендів Stellantis." img={IMG.aboutHero} pos="center 58%" />
+      <PageHead crumb="Про нас" title="Люди, які люблять автомобілі" text="Ми — команда з двох автоцентрів у Харкові. Продаємо, обслуговуємо й допомагаємо власникам п'яти брендів Stellantis." img={IMG.aboutHero} pos="center 58%" />
       <section className="sec" style={{ paddingTop: 14 }}>
         <div className="wrap">
           <div className="perks" style={{ marginBottom: 14 }}>

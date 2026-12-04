@@ -13,7 +13,7 @@ const onest = Onest({ subsets: ['latin', 'cyrillic'], weight: ['400', '500', '60
 
 export const metadata: Metadata = {
   title: { default: 'Альфа Авангард — офіційний дилер Stellantis у Харкові', template: '%s — Альфа Авангард' },
-  description: 'Peugeot, Citroën, Opel, DS та Jeep у Харкові: тест-драйв, офіційний сервіс, кредит і страхування в трьох автоцентрах.',
+  description: 'Peugeot, Citroën, Opel, DS та Jeep у Харкові: тест-драйв, офіційний сервіс, кредит і страхування у двох автоцентрах.',
 }
 
 // колір панелей браузера на телефоні (Safari/Chrome) — під тон фону сайту

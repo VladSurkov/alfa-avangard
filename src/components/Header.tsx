@@ -34,9 +34,8 @@ export function Header({ phone }: { phone: string }) {
     <>
       <header className={`hdr ${menu ? 'is-open' : ''}`}>
         <div className="hdr-in">
-          <Link href="/" aria-label="Альфа Авангард — на головну">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="logo" src={logo.src} width={3628} height={1100} alt="Альфа Авангард" />
+          <Link href="/" className="logo-link" aria-label="Альфа Авангард — на головну">
+            <span className="logo" style={{ ['--logo' as string]: `url("${logo.src}")` }} />
           </Link>
           <nav className="nav" aria-label="Головне меню">
             {NAV.map(([h, t]) => (
