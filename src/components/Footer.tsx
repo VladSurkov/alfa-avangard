@@ -36,7 +36,6 @@ export function Footer() {
             <span>© {new Date().getFullYear()} Альфа Авангард · Офіційний дилер Stellantis у Харкові</span>
             <span>Харків</span>
           </div>
-          <p className="credit">Тимчасові фото: Unsplash. Іконки: Phosphor Icons.</p>
         </div>
       </footer>
       <div className="fab"><CallButton className="btn btn-lime"><Icon name="phone" weight="bold" /> Зателефонувати</CallButton></div>
