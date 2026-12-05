@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { BRANDS, getBrand } from '@/content/data'
+import { PHOTOS } from '@/content/photos'
 import { tel } from '@/lib/format'
 import { CallButton } from '@/components/Call'
 import { OpenChip } from '@/components/OpenStatus'
@@ -23,6 +24,8 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   const b = getBrand(slug)
   if (!b) notFound()
   const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('Харків, ' + b.address)}`
+  const wide = PHOTOS.brandPage.wide[b.slug]
+  const phone = PHOTOS.brandPage.phone[b.slug]
   const hours = { weekFrom: b.weekFrom, weekTo: b.weekTo, satFrom: b.satFrom, satTo: b.satTo }
 
   return (
@@ -30,7 +33,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
       <section className="phead">
         <div className="wrap">
           <div className="tile photo bp-big pop">
-            <div className="img-zoom" style={{ backgroundImage: `url('${b.photo}')` }} />
+            <div className="img-zoom img-duo" style={{ ['--wide' as string]: `url('${wide.src}')`, ['--wide-pos' as string]: wide.pos ?? 'center', ['--tall' as string]: `url('${phone.src}')`, ['--tall-pos' as string]: phone.pos ?? 'center' }} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <div className="logo-badge"><img src={b.logo} alt={`Логотип ${b.name}`} /></div>
             <div className="in">

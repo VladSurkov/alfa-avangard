@@ -29,7 +29,7 @@ export function Footer() {
               </div>
             </div>
             <div><h5>Бренди</h5><ul>{brands.map((b) => <li key={b.slug}><Link href={`/brands/${b.slug}`}>{b.name}</Link></li>)}</ul></div>
-            <div><h5>Компанія</h5><ul><li><Link href="/services">Послуги</Link></li><li><Link href="/about">Про нас</Link></li><li><Link href="/careers">Вакансії</Link></li><li><Link href="/contacts">Контакти</Link></li></ul></div>
+            <div><h5>Компанія</h5><ul><li><Link href="/services">Послуги</Link></li><li><Link href="/about">Про нас</Link></li><li><Link href="/contacts">Контакти</Link></li></ul></div>
             <div><h5>Зв&apos;язок</h5><ul><li><a href={tel(settings.mainPhone)}>{settings.mainPhone}</a></li>{addresses.map((a) => <li key={a}>{a}</li>)}</ul></div>
           </div>
           <div className="ftr-bottom">

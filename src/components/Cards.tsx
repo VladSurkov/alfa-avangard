@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import type { Brand } from '@/content/data'
+import { bg, type Photo } from '@/content/photos'
 import { dayMonth } from '@/lib/format'
 import { Go, Icon } from './Icon'
 
-export function BrandCard({ b }: { b: Brand }) {
+export function BrandCard({ b, photo }: { b: Brand; photo: Photo }) {
   return (
     <Link className="tile photo bcard" href={`/brands/${b.slug}`}>
-      <div className="img-zoom" style={{ backgroundImage: `url('${b.photo}')` }} />
+      <div className="img-zoom" style={bg(photo)} />
       <div className="logo-badge">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={b.logo} alt={`Логотип ${b.name}`} />
@@ -17,12 +18,12 @@ export function BrandCard({ b }: { b: Brand }) {
   )
 }
 
-export function PageHead({ crumb, title, text, img, pos }: { crumb: React.ReactNode; title: string; text?: string; img: string; pos?: string }) {
+export function PageHead({ crumb, title, text, photo }: { crumb: React.ReactNode; title: string; text?: string; photo: Photo }) {
   return (
     <section className="phead">
       <div className="wrap">
         <div className="tile photo pop">
-          <div className="img-zoom" style={{ backgroundImage: `url('${img}')`, backgroundPosition: pos }} />
+          <div className="img-zoom" style={bg(photo)} />
           <div className="in">
             <div className="crumbs"><Link href="/">Головна</Link> / {crumb}</div>
             <h1>{title}</h1>

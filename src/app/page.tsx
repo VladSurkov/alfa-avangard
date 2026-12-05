@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { IMG, PERKS, SERVICES } from '@/content/site'
+import { PERKS, SERVICES } from '@/content/site'
+import { bg, PHOTOS } from '@/content/photos'
 import { BRANDS, FAQ, SETTINGS, buildCenters } from '@/content/data'
 import { placeholder, tel } from '@/lib/format'
 import { BrandCard, SecHead } from '@/components/Cards'
@@ -18,7 +19,7 @@ export default function HomePage() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="tile photo h-main pop">
-            <div className="img-zoom" style={{ backgroundImage: `url('${IMG.showroom}')` }} />
+            <div className="img-zoom" style={bg(PHOTOS.home.hero)} />
             <div className="in">
               <span className="chip glass"><Icon name="seal-check" weight="fill" /> Офіційний дилер Stellantis · Харків</span>
               <h1>П&apos;ять брендів. Два центри. <em>Один</em> сервіс.</h1>
@@ -44,8 +45,8 @@ export default function HomePage() {
             </div>
           </div>
           <Link href="/services#testdrive" className="tile photo h-test pop">
-            <div className="img-zoom" style={{ backgroundImage: `url('${IMG.interior}')` }} />
-            <div className="in"><h3 style={{ fontSize: 24 }}>Тест-драйв<br />з доставкою</h3></div>
+            <div className="img-zoom" style={bg(PHOTOS.home.testdrive)} />
+            <div className="in"><h3 style={{ fontSize: 24 }}>Тест-драйв<br />за записом</h3></div>
           </Link>
         </div>
       </section>
@@ -53,7 +54,7 @@ export default function HomePage() {
       <section className="sec" id="brands">
         <div className="wrap">
           <SecHead eyebrow="Бренди" title="Знайдіть свій автомобіль"><p>Гортайте вбік — кожен бренд має власний автоцентр, сервіс і команду.</p></SecHead>
-          <div className="bstrip">{BRANDS.map((b) => <BrandCard key={b.slug} b={b} />)}</div>
+          <div className="bstrip">{BRANDS.map((b) => <BrandCard key={b.slug} b={b} photo={PHOTOS.home.brands[b.slug]} />)}</div>
         </div>
       </section>
 
@@ -68,7 +69,7 @@ export default function HomePage() {
               const isPhoto = layout.includes('photo')
               return (
                 <Link key={s.id} className={`tile svc-tile ${layout}`} href={`/services#${s.id}`}>
-                  {isPhoto && <div className="img-zoom" style={{ backgroundImage: `url('${s.img}')` }} />}
+                  {isPhoto && <div className="img-zoom" style={bg(PHOTOS.home.services[s.id])} />}
                   <div className={isPhoto ? 'in' : ''} style={{ display: 'flex', flexDirection: 'column', gap: 12, height: '100%' }}>
                     {!isPhoto && <div className="top-row"><div className="ico"><Icon name={s.icon} /></div></div>}
                     <div className="bottom"><div><h3>{s.title}</h3><p style={{ marginTop: 8 }}>{s.short}</p></div><Go /></div>

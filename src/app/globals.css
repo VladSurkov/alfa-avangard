@@ -289,15 +289,10 @@ body.menu-open .fab { opacity: 0; transform: translateY(20px); pointer-events: n
 .art .text { font-size: 19px; line-height: 1.75; }
 .art .text p + p { margin-top: 1.1em; }
 
-/* team / jobs */
+/* team */
 .team { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .team .tile.photo { min-height: 420px; }
 .team h3 { font-size: 30px; }
-.jobs { display: grid; gap: 14px; }
-.job { flex-direction: row; align-items: center; gap: 28px; flex-wrap: wrap; }
-.job h3 { font-size: 28px; }
-.job .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.job .pay { margin-left: auto; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 
 /* footer */
 .ftr { margin-top: 110px; background: var(--ink); color: rgba(255,255,255,.65); border-radius: 40px 40px 0 0; padding: 72px 0 32px; }
@@ -411,7 +406,6 @@ body.menu-open .fab { opacity: 0; transform: translateY(20px); pointer-events: n
   .art .tile { padding: 26px; }
   .ftr { border-radius: 28px 28px 0 0; }
   .ftr-top { grid-template-columns: 1fr; }
-  .job .pay { margin-left: 0; }
   .fab { display: flex; position: fixed; right: 16px; bottom: 16px; z-index: 55; }
   .fab .btn { height: 60px; padding: 0 24px; box-shadow: none; outline: 2px solid var(--ink); outline-offset: -2px; }
     .widget { right: 0; bottom: 0; width: 100%; border-radius: var(--r) var(--r) 0 0; max-height: 92vh; }
@@ -434,7 +428,6 @@ body.menu-open .fab { opacity: 0; transform: translateY(20px); pointer-events: n
 .rich h2, .rich h3 { margin: 1.4em 0 .6em; }
 .rich ul, .rich ol { padding-left: 1.3em; margin: 0 0 1.1em; }
 .rich a { text-decoration: underline; }
-.empty-tile { min-height: 160px; justify-content: center; color: var(--muted); }
 
 /* головний банер: авто справа, текст ліворуч на спокійному фоні */
 .h-main .img-zoom { background-position: left center; }
@@ -460,3 +453,7 @@ section[id] { scroll-margin-top: 100px; }
 
 /* номери телефонів і години не розриваються на два рядки */
 .kv a[href^="tel:"], .kv b { white-space: nowrap; }
+
+/* широке фото на комп'ютері, вертикальне на телефоні */
+.tile .img-duo { background-image: var(--wide); background-position: var(--wide-pos); }
+@media (max-width: 620px) { .tile .img-duo { background-image: var(--tall); background-position: var(--tall-pos); } }

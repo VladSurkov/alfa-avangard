@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { IMG } from '@/content/site'
+import { PHOTOS } from '@/content/photos'
 import { BRANDS } from '@/content/data'
 import { BrandCard, PageHead } from '@/components/Cards'
 import { CallButton } from '@/components/Call'
@@ -10,10 +10,10 @@ export const metadata: Metadata = { title: 'Бренди', description: 'Peugeot
 export default function BrandsPage() {
   return (
     <>
-      <PageHead crumb="Бренди" title="П'ять брендів — одна команда" text="Модельний ряд і ціни — на офіційних сайтах брендів. Тут — автоцентри, сервіс і контакти." img={IMG.showroom3} />
+      <PageHead crumb="Бренди" title="П'ять брендів — одна команда" text="Модельний ряд і ціни — на офіційних сайтах брендів. Тут — автоцентри, сервіс і контакти." photo={PHOTOS.brands.header} />
       <section className="sec" style={{ paddingTop: 14 }}>
         <div className="wrap news-list" style={{ gridAutoRows: 460 }}>
-          {BRANDS.map((b) => <BrandCard key={b.slug} b={b} />)}
+          {BRANDS.map((b) => <BrandCard key={b.slug} b={b} photo={PHOTOS.brands.cards[b.slug]} />)}
           <div className="tile lime" style={{ justifyContent: 'space-between' }}>
             <div className="ico"><Icon name="question" /></div>
             <div>
