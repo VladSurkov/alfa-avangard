@@ -1,9 +1,23 @@
-# Автоматично збирає сайт і викладає його на GitHub Pages після кожного push у гілку main.
+# Автоматично збирає сайт і викладає його на GitHub Pages.
+#
+# На GitHub Pages може бути лише один сайт на репозиторій, тому ця збірка щоразу збирає ДВІ версії разом:
+#   • гілка main     → https://vladsurkov.github.io/alfa-avangard/           (основний сайт)
+#   • гілка new-year → https://vladsurkov.github.io/alfa-avangard/new-year/  (новорічна версія)
+#
+# Коли запускається:
+#   • push у main;
+#   • push у new-year: у тій гілці є маленька збірка «new-year: зміни», після неї запускається ця
+#     (GitHub дозволяє публікувати Pages лише від імені main, тому напряму з new-year не можна);
+#   • вручну: вкладка Actions → Deploy to GitHub Pages → Run workflow.
+# Якщо гілки new-year немає (наприклад, після свят її видалили) — публікується лише основний сайт.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ["new-year: зміни"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -32,10 +48,33 @@ jobs:
 
       - run: npm ci
 
-      - name: Зібрати сайт
+      - name: Зібрати основний сайт (main)
         run: npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Чи є гілка new-year
+        id: ny
+        run: |
+          if git ls-remote --exit-code --heads origin new-year >/dev/null; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.ny.outputs.exists == 'true'
+        with:
+          ref: new-year
+          path: new-year-src
+
+      - name: Зібрати новорічну версію (new-year) у підпапку /new-year/
+        if: steps.ny.outputs.exists == 'true'
+        # якщо новорічна версія не збереться — основний сайт однаково опублікується
+        continue-on-error: true
+        working-directory: new-year-src
+        run: |
+          npm ci
+          npm run build
+          cp -R out ../out/new-year
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}/new-year
 
       - uses: actions/upload-pages-artifact@v3
         with:
