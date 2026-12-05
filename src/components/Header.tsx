@@ -9,6 +9,7 @@ import { BRANDS } from '@/content/data'
 import { tel } from '@/lib/format'
 import { CallButton } from './Call'
 import { Icon } from './Icon'
+import { Garland, SantaHat } from './Winter'
 
 const MOBILE_NAV = NAV
 
@@ -36,6 +37,7 @@ export function Header({ phone }: { phone: string }) {
         <div className="hdr-in">
           <Link href="/" className="logo-link" aria-label="Альфа Авангард — на головну">
             <span className="logo" style={{ ['--logo' as string]: `url("${logo.src}")` }} />
+            <SantaHat />
           </Link>
           <nav className="nav" aria-label="Головне меню">
             {NAV.map(([h, t]) => (
@@ -48,6 +50,7 @@ export function Header({ phone }: { phone: string }) {
               <span /><span /><span />
             </button>
           </div>
+          <Garland />
         </div>
       </header>
 

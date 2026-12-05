@@ -1,0 +1,14 @@
+# Лише в гілці new-year. Після push сюди ця збірка одразу завершується, а її завершення запускає
+# основну збірку з main («Deploy to GitHub Pages»), яка публікує обидві версії:
+# основну — у корені сайту, новорічну — у /new-year/.
+name: "new-year: зміни"
+
+on:
+  push:
+    branches: [new-year]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Гілку new-year оновлено — далі запуститься Deploy to GitHub Pages з main."
