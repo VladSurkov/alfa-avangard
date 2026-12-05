@@ -480,7 +480,7 @@ section[id] { scroll-margin-top: 100px; }
 @keyframes kenburns { from { scale: 1.12; } }
 
 /* відблиск на лаймових кнопках */
-.btn-lime { position: relative; overflow: hidden; isolation: isolate; }
+.btn-lime { position: relative; overflow: hidden; isolation: isolate; min-width: fit-content; } /* overflow: hidden дозволяв кнопці стискатися вужче за напис (на телефоні обрізалося «Обрати бренд») */
 .btn-lime::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%); transform: translateX(-120%); }
 .btn-lime:hover::after { transform: translateX(120%); transition: transform .8s ease; }
 .btn:active { transform: scale(.97); }
