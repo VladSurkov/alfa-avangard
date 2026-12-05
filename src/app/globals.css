@@ -457,3 +457,49 @@ section[id] { scroll-margin-top: 100px; }
 /* широке фото на комп'ютері, вертикальне на телефоні */
 .tile .img-duo { background-image: var(--wide); background-position: var(--wide-pos); }
 @media (max-width: 620px) { .tile .img-duo { background-image: var(--tall); background-position: var(--tall-pos); } }
+
+/* ---------- анімації (components/Motion.tsx) ---------- */
+/* смужка прогресу прокрутки */
+#scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200; background: var(--lime); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+/* поява блоків під час прокрутки */
+.rv { opacity: 0; transform: translateY(36px) scale(.985); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+.rv.rv-in { opacity: 1; transform: none; }
+
+/* заголовок на першому екрані виїжджає знизу */
+.h-main h1, .phead h1 { animation: rise .9s cubic-bezier(.2,.8,.2,1) .15s backwards; }
+.h-main h1 + p, .phead h1 + p { animation: rise .9s cubic-bezier(.2,.8,.2,1) .28s backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -20% 0); } }
+
+/* «Один» — спочатку білий, потім плавно стає лаймовим */
+.h-main h1 em { animation: lime-in 1.2s ease 1s backwards; }
+@keyframes lime-in { from { color: #fff; } }
+
+/* фото в шапці повільно «відходить» при відкритті. Анімуємо окрему властивість scale, а не transform, щоб не сперечатися з наближенням під курсором (.tile:hover .img-zoom) — інакше кадр стрибає */
+.phead .img-zoom, .h-main .img-zoom { animation: kenburns 2.6s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes kenburns { from { scale: 1.12; } }
+
+/* відблиск на лаймових кнопках */
+.btn-lime { position: relative; overflow: hidden; isolation: isolate; }
+.btn-lime::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%); transform: translateX(-120%); }
+.btn-lime:hover::after { transform: translateX(120%); transition: transform .8s ease; }
+.btn:active { transform: scale(.97); }
+
+/* плитки-посилання трохи піднімаються під курсором */
+a.tile { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+a.tile:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(17,18,19,.35); }
+/* у стрічці брендів (гортається вбік) підйом дав би зайвий вертикальний скрол */
+.bstrip { overflow-y: hidden; }
+.bstrip a.tile:hover { transform: none; box-shadow: none; }
+
+/* іконки в плитках злегка погойдуються під курсором */
+.tile .ico i { display: inline-block; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+.tile:hover .ico i { transform: rotate(-12deg) scale(1.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .h-main h1, .phead h1, .h-main h1 + p, .phead h1 + p, .phead .img-zoom, .h-main .img-zoom { animation: none !important; }
+  .h-main h1 em { animation: none; }
+  .btn-lime::after { display: none; }
+  a.tile:hover { transform: none; }
+}

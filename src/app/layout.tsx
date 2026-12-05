@@ -7,6 +7,7 @@ import './globals.css'
 
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { Motion } from '@/components/Motion'
 import { BRANDS, SETTINGS } from '@/content/data'
 
 const onest = Onest({ subsets: ['latin', 'cyrillic'], weight: ['400', '500', '600', '700'], variable: '--font-onest', display: 'swap' })
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="uk" className={onest.variable} data-scroll-behavior="smooth">
       <body className="site">
+        <Motion />
         <Header phone={SETTINGS.mainPhone} />
         <main>{children}</main>
         <Footer />
