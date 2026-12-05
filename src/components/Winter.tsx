@@ -1,10 +1,9 @@
 'use client'
 
-// Новорічна тема (лише в гілці new-year): сніг, святкова стрічка, гірлянда, шапочка Санти, кучугура.
+// Новорічна тема (лише в гілці new-year): сніг і шапочка Санти на логотипі.
 // Стилі — src/app/winter.css. Щоб прибрати тему, достатньо не зливати цю гілку в main.
 
 import { useEffect, useRef } from 'react'
-import { Icon } from './Icon'
 
 /** Падаючий сніг на весь екран */
 export function Snow() {
@@ -57,37 +56,6 @@ export function Snow() {
   return <canvas id="snow" ref={ref} aria-hidden="true" />
 }
 
-/** Святкова стрічка над шапкою */
-export function XmasRibbon() {
-  return (
-    <div className="xmas-ribbon">
-      <Icon name="snowflake" weight="bold" />
-      <span>Альфа Авангард вітає з <b>Новим 2027 роком</b> і Різдвом — теплих і безпечних доріг!</span>
-      <Icon name="snowflake" weight="bold" />
-    </div>
-  )
-}
-
-const COLORS = ['#e5484d', '#f5c84c', '#3fb27f', '#4aa3ff', '#d2f54b']
-const BULBS = 24
-
-/** Гірлянда, що провисає під шапкою */
-export function Garland() {
-  const seg = 100 / BULBS
-  let d = 'M0 0'
-  for (let i = 1; i <= BULBS; i++) d += ` Q${(i - 0.5) * seg} 16 ${i * seg} 0`
-  return (
-    <div className="garland" aria-hidden="true">
-      <svg className="wire" viewBox="0 0 100 20" preserveAspectRatio="none">
-        <path d={d} fill="none" stroke="#3a3d42" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-      </svg>
-      {Array.from({ length: BULBS }, (_, i) => (
-        <span key={i} className="bulb" style={{ left: `${(i + 0.5) * seg}%`, ['--c' as string]: COLORS[i % COLORS.length], ['--d' as string]: `${(i % 4) * 0.4}s` }} />
-      ))}
-    </div>
-  )
-}
-
 /** Шапочка Санти на логотипі */
 export function SantaHat() {
   return (
@@ -100,14 +68,3 @@ export function SantaHat() {
   )
 }
 
-/** Кучугура снігу над футером */
-export function Drift() {
-  return (
-    <div className="drift" aria-hidden="true">
-      <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-        <path fill="#fff" opacity=".75" d="M0 60 V34 C120 14 220 40 340 26 C470 10 560 36 690 24 C820 12 900 38 1030 22 C1160 8 1280 30 1440 18 V60 Z" />
-        <path fill="#111213" d="M0 60 V44 C140 30 260 52 400 40 C540 28 640 50 780 40 C920 30 1020 52 1160 40 C1270 31 1360 44 1440 38 V60 Z" />
-      </svg>
-    </div>
-  )
-}

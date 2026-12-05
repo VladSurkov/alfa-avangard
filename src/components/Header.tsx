@@ -9,7 +9,7 @@ import { BRANDS } from '@/content/data'
 import { tel } from '@/lib/format'
 import { CallButton } from './Call'
 import { Icon } from './Icon'
-import { Garland, SantaHat } from './Winter'
+import { SantaHat } from './Winter'
 
 const MOBILE_NAV = NAV
 
@@ -50,7 +50,6 @@ export function Header({ phone }: { phone: string }) {
               <span /><span /><span />
             </button>
           </div>
-          <Garland />
         </div>
       </header>
 

@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Drift } from './Winter'
 import { BRANDS, SETTINGS, buildCenters } from '@/content/data'
 import { tel } from '@/lib/format'
 import { CallButton } from './Call'
@@ -18,7 +17,6 @@ export function Footer() {
   return (
     <>
       <footer className="ftr">
-        <Drift />
         <div className="wrap">
           <div className="ftr-top">
             <div>
