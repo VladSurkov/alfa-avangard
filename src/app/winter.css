@@ -16,7 +16,8 @@ body.site {
 }
 
 /* ---------- сніг ---------- */
-#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
+/* закріплений на екрані, окремим шаром; висота «великого» вікна, щоб не змінювалася, коли ховається адресний рядок */
+#snow { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; pointer-events: none; z-index: 45; transform: translateZ(0); will-change: transform; contain: strict; }
 
 /* ---------- шапочка Санти на логотипі ---------- */
 .logo-link { position: relative; }
