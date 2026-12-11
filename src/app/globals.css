@@ -419,6 +419,10 @@ body.menu-open .fab { opacity: 0; transform: translateY(20px); pointer-events: n
 @media (max-width: 620px) {
   .h-main::before, .phead .tile.photo::before, .bp-big::before { background: linear-gradient(180deg, rgba(10,11,12,.05) 0%, rgba(10,11,12,.5) 45%, rgba(10,11,12,.85) 100%) !important; }
   }
+/* сторінка бренду на телефоні: затемнення по всьому фото, як на комп'ютері */
+@media (max-width: 620px) {
+  .phead .tile.photo.bp-big::before { background: linear-gradient(180deg, rgba(10,11,12,.5) 0%, rgba(10,11,12,.62) 45%, rgba(10,11,12,.85) 100%) !important; }
+}
 
 /* ---- additions for the Next.js site ---- */
 .tile[role="button"] { cursor: pointer; }
