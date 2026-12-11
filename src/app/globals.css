@@ -455,8 +455,6 @@ section[id] { scroll-margin-top: 100px; }
 .kv a[href^="tel:"], .kv b { white-space: nowrap; }
 
 /* широке фото на комп'ютері, вертикальне на телефоні */
-.tile .img-duo { background-image: var(--wide); background-position: var(--wide-pos); }
-@media (max-width: 620px) { .tile .img-duo { background-image: var(--tall); background-position: var(--tall-pos); } }
 
 /* ---------- анімації (components/Motion.tsx) ---------- */
 /* смужка прогресу прокрутки */

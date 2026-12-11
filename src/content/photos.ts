@@ -21,11 +21,6 @@ import brandPageCitroenWide from '@/assets/photos/brand-page/citroen-wide.jpg'
 import brandPageOpelWide from '@/assets/photos/brand-page/opel-wide.jpg'
 import brandPageDsWide from '@/assets/photos/brand-page/ds-wide.jpg'
 import brandPageJeepWide from '@/assets/photos/brand-page/jeep-wide.jpg'
-import brandPagePeugeotPhone from '@/assets/photos/brand-page/peugeot-phone.jpg'
-import brandPageCitroenPhone from '@/assets/photos/brand-page/citroen-phone.jpg'
-import brandPageOpelPhone from '@/assets/photos/brand-page/opel-phone.jpg'
-import brandPageDsPhone from '@/assets/photos/brand-page/ds-phone.jpg'
-import brandPageJeepPhone from '@/assets/photos/brand-page/jeep-phone.jpg'
 import servicesMaintenance from '@/assets/photos/services/maintenance.jpg'
 import servicesTestdrive from '@/assets/photos/services/testdrive.jpg'
 import servicesFinance from '@/assets/photos/services/finance.jpg'
@@ -72,7 +67,7 @@ export const PHOTOS = {
     } as Record<string, Photo>,
     // плитки послуг із фото
     services: {
-      maintenance: { ...own(homeServiceMaintenance, '1615906655593-ad0386982a0f', 'center 88%'), dim: USE_OWN_PHOTOS ? 0.3 : 0 },
+      maintenance: own(homeServiceMaintenance, '1615906655593-ad0386982a0f'), // механік під капотом (як було до заміни фото)
       business: { ...own(homeServiceBusiness, '1768400554801-2002b63e0591'), dim: USE_OWN_PHOTOS ? 0.3 : 0 },
     } as Record<string, Photo>,
   },
@@ -92,28 +87,20 @@ export const PHOTOS = {
 
   // СТОРІНКА ОКРЕМОГО БРЕНДУ
   brandPage: {
-    // широке фото: комп'ютер і планшет
+    // фото в шапці сторінки бренду (однакове на комп'ютері й телефоні)
     wide: {
       peugeot: own(brandPagePeugeotWide, '1742811969388-d73cc0413d76', 'right center'),
       citroen: own(brandPageCitroenWide, '1770563411105-fdf9405087d8', 'right center'),
       opel: own(brandPageOpelWide, '1703098916487-ab6668147d50', 'right center'),
       ds: own(brandPageDsWide, '1498084393753-b411b2d26b34', 'center 72%', 'right center'),
-      jeep: own(brandPageJeepWide, '1506015391300-4802dc74de2e', 'right center'),
-    } as Record<string, Photo>,
-    // вертикальне фото: телефон
-    phone: {
-      peugeot: own(brandPagePeugeotPhone, '1742811969388-d73cc0413d76'),
-      citroen: own(brandPageCitroenPhone, '1770563411105-fdf9405087d8'),
-      opel: own(brandPageOpelPhone, '1703098916487-ab6668147d50'),
-      ds: own(brandPageDsPhone, '1498084393753-b411b2d26b34'),
-      jeep: own(brandPageJeepPhone, '1506015391300-4802dc74de2e'),
+      jeep: own(brandPageJeepWide, '1506015391300-4802dc74de2e', 'center 40%'),
     } as Record<string, Photo>,
   },
 
   // ПОСЛУГИ
   services: {
     header: stock('1625047509248-ec889cbff17f'), // шапка сторінки
-    maintenance: { ...own(servicesMaintenance, '1615906655593-ad0386982a0f'), dim: USE_OWN_PHOTOS ? 0.3 : 0 }, // технічне обслуговування
+    maintenance: own(servicesMaintenance, '1615906655593-ad0386982a0f'), // технічне обслуговування — механік під капотом (як було до заміни фото)
     testdrive: own(servicesTestdrive, '1647866711039-678ab690a98f'), // тест-драйв
     finance: own(servicesFinance, '1681505531034-8d67054e07f6'), // кредит і лізинг
     insurance: own(servicesInsurance, '1787063860678-3890a75caf18'), // страхування
