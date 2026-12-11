@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
+import { page } from '@/lib/seo'
 import { SERVICES } from '@/content/site'
 import { bg, PHOTOS } from '@/content/photos'
 import { PageHead } from '@/components/Cards'
 import { CallButton } from '@/components/Call'
 import { Icon } from '@/components/Icon'
 
-export const metadata: Metadata = { title: 'Послуги', description: 'Технічне обслуговування, тест-драйв, кредит, страхування, евакуатор і рішення для бізнесу.' }
+export const metadata: Metadata = page({ title: 'Послуги', ogTitle: 'Послуги — Альфа Авангард', description: 'ТО і ремонт, тест-драйв за записом, кредит і лізинг, страхування, евакуатор і авто для бізнесу. Запис: (067) 007-13-31.', image: 'services', path: 'services/' })
 
 export default function ServicesPage() {
   return (

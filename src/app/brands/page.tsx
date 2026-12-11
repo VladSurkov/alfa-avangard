@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
+import { page } from '@/lib/seo'
 import { PHOTOS } from '@/content/photos'
 import { BRANDS } from '@/content/data'
 import { BrandCard, PageHead } from '@/components/Cards'
 import { CallButton } from '@/components/Call'
 import { Icon } from '@/components/Icon'
 
-export const metadata: Metadata = { title: 'Бренди', description: 'Peugeot, Citroën, Opel, DS та Jeep у Харкові — автоцентри, сервіс і контакти.' }
+export const metadata: Metadata = page({ title: 'Бренди', ogTitle: "П'ять брендів у Харкові — Альфа Авангард", description: 'Peugeot, Citroën, Opel, DS і Jeep у Харкові: два автоцентри на Аерокосмічному проспекті, сервіс і контакти. Тел. (067) 007-13-31.', image: 'brands', path: 'brands/' })
 
 export default function BrandsPage() {
   return (

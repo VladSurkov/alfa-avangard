@@ -9,12 +9,19 @@ import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { Motion } from '@/components/Motion'
 import { BRANDS, SETTINGS } from '@/content/data'
+import { page, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 const onest = Onest({ subsets: ['latin', 'cyrillic'], weight: ['400', '500', '600', '700'], variable: '--font-onest', display: 'swap' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: 'Альфа Авангард — офіційний дилер Stellantis у Харкові', template: '%s — Альфа Авангард' },
-  description: 'Peugeot, Citroën, Opel, DS та Jeep у Харкові: тест-драйв, офіційний сервіс, кредит і страхування у двох автоцентрах.',
+  applicationName: SITE_NAME,
+  ...page({
+    ogTitle: 'Альфа Авангард — офіційний дилер Stellantis у Харкові',
+    description: 'Peugeot, Citroën, Opel, DS і Jeep у Харкові: тест-драйв, офіційний сервіс, кредит і страхування у двох автоцентрах. Тел. (067) 007-13-31',
+    image: 'home',
+  }),
 }
 
 // колір панелей браузера на телефоні (Safari/Chrome) — під тон фону сайту

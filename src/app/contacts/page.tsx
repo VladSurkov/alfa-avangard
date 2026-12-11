@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { page } from '@/lib/seo'
 import { PHOTOS } from '@/content/photos'
 import { SETTINGS, buildCenters } from '@/content/data'
 import { tel } from '@/lib/format'
@@ -6,7 +7,7 @@ import { PageHead } from '@/components/Cards'
 import { Contacts } from '@/components/Widgets'
 import { Icon } from '@/components/Icon'
 
-export const metadata: Metadata = { title: 'Контакти', description: 'Адреси, телефони та графік роботи автоцентрів Альфа Авангард у Харкові.' }
+export const metadata: Metadata = page({ title: 'Контакти', ogTitle: 'Контакти — Альфа Авангард', description: 'Аерокосмічний проспект, 106 і 314-Б, Харків. Телефони, графік роботи й маршрут до автоцентрів. Тел. (067) 007-13-31.', image: 'contacts', path: 'contacts/' })
 
 export default function ContactsPage() {
   const s = SETTINGS
