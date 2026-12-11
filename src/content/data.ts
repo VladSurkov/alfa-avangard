@@ -1,6 +1,8 @@
 // Усі дані сайту-візитки в одному файлі. Щоб змінити телефон, адресу чи графік —
 // відредагуйте цей файл і перезберіть сайт (npm run build).
 
+import opelLogo from '@/assets/logos/opel.svg'
+
 const LOGO = (n: string) => `https://www.alfaavangard.kh.ua/assets/${n}`
 
 export type Brand = {
@@ -27,8 +29,8 @@ export const SETTINGS = {
   instagram: '',
   facebook: '',
   // Порожньо — на сайті буде «XX»
-  years: '',
-  staff: '',
+  years: '12',
+  staff: '35',
   // Google Карти, 28.11.2026: Citroën 4,5 (356), Opel 4,5 (100), Peugeot 4,5 (67), Jeep 4,5 (20), DS 4,7 (15)
   rating: '4,5',
   reviews: '558',
@@ -45,7 +47,7 @@ export const BRANDS: Brand[] = [
     site: 'https://citroen.kharkov.ua/', email: 'info@citroen.kharkov.ua',
     phones: [{ label: 'Автосалон', number: '(067) 310-61-11' }, { label: 'Сервіс', number: '(067) 310-63-33' }],
     weekFrom: 9, weekTo: 18, satFrom: 9, satTo: 16 },
-  { slug: 'opel', name: 'Opel', logo: LOGO('Opel-CqLnAsJ_.svg'),
+  { slug: 'opel', name: 'Opel', logo: opelLogo.src, // оновлений логотип Opel 2023 (Wikimedia Commons)
     line: 'Практичність на кожен день з німецьким характером.', address: 'Аерокосмічний проспект, 314-Б',
     site: 'https://opel-kharkov.com.ua/', email: 'kh@opel-kharkov.com.ua',
     phones: [{ label: 'Продаж', number: '(068) 766-55-77' }, { label: 'Сервіс', number: '(068) 766-55-88' }],
