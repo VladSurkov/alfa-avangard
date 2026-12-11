@@ -89,9 +89,9 @@ export const PHOTOS = {
   brandPage: {
     // фото в шапці сторінки бренду (однакове на комп'ютері й телефоні)
     wide: {
-      peugeot: own(brandPagePeugeotWide, '1742811969388-d73cc0413d76', 'right center'),
-      citroen: own(brandPageCitroenWide, '1770563411105-fdf9405087d8', 'right center'),
-      opel: own(brandPageOpelWide, '1703098916487-ab6668147d50', 'right center'),
+      peugeot: own(brandPagePeugeotWide, '1742811969388-d73cc0413d76', 'center 62%'),
+      citroen: own(brandPageCitroenWide, '1770563411105-fdf9405087d8', 'center 65%'),
+      opel: own(brandPageOpelWide, '1703098916487-ab6668147d50', 'center 70%'),
       ds: own(brandPageDsWide, '1498084393753-b411b2d26b34', 'center 72%', 'right center'),
       jeep: own(brandPageJeepWide, '1506015391300-4802dc74de2e', 'center 40%'),
     } as Record<string, Photo>,
