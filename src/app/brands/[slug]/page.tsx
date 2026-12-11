@@ -25,7 +25,6 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   if (!b) notFound()
   const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('Харків, ' + b.address)}`
   const wide = PHOTOS.brandPage.wide[b.slug]
-  const phone = PHOTOS.brandPage.phone[b.slug]
   const hours = { weekFrom: b.weekFrom, weekTo: b.weekTo, satFrom: b.satFrom, satTo: b.satTo }
 
   return (
@@ -33,7 +32,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
       <section className="phead">
         <div className="wrap">
           <div className="tile photo bp-big pop">
-            <div className="img-zoom img-duo" style={{ ['--wide' as string]: `url('${wide.src}')`, ['--wide-pos' as string]: wide.pos ?? 'center', ['--tall' as string]: `url('${phone.src}')`, ['--tall-pos' as string]: phone.pos ?? 'center' }} />
+            <div className="img-zoom" style={{ backgroundImage: `url('${wide.src}')`, backgroundPosition: wide.pos ?? 'center' }} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <div className="logo-badge"><img src={b.logo} alt={`Логотип ${b.name}`} /></div>
             <div className="in">

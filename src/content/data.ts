@@ -58,7 +58,7 @@ export const BRANDS: Brand[] = [
   { slug: 'jeep', name: 'Jeep', logo: LOGO('Jeep-D31DalCU.svg'),
     line: 'Свобода їхати туди, де закінчується асфальт.', address: 'Аерокосмічний проспект, 314-Б',
     site: 'https://jeep-kharkiv.com.ua/', email: 'info@jeep-kharkiv.com.ua',
-    phones: [{ label: 'Автосалон і сервіс', number: '(067) 006-70-67' }],
+    phones: [{ label: 'Продаж і Сервіс', number: '(067) 006-70-67' }],
     weekFrom: 9, weekTo: 18, satFrom: 9, satTo: 16 },
 ]
 
