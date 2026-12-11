@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { page } from '@/lib/seo'
 import { TEAM } from '@/content/site'
 import { bg, PHOTOS } from '@/content/photos'
 import { SETTINGS } from '@/content/data'
@@ -6,7 +7,7 @@ import { placeholder } from '@/lib/format'
 import { PageHead } from '@/components/Cards'
 import { Icon } from '@/components/Icon'
 
-export const metadata: Metadata = { title: 'Про нас', description: 'Команда двох автоцентрів Альфа Авангард у Харкові.' }
+export const metadata: Metadata = page({ title: 'Про нас', ogTitle: 'Про нас — Альфа Авангард', description: "35 фахівців і 12 років на ринку. Два автоцентри Альфа Авангард у Харкові: продаж і сервіс п'яти брендів Stellantis.", image: 'about', path: 'about/' })
 
 export default function AboutPage() {
   const s = SETTINGS

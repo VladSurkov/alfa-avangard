@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { page } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { BRANDS, getBrand } from '@/content/data'
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const b = getBrand((await params).slug)
-  return b ? { title: `${b.name} у Харкові`, description: `${b.name}: ${b.line} Офіційний дилер — ${b.address}.` } : {}
+  return b ? page({ title: `${b.name} у Харкові`, ogTitle: `${b.name} у Харкові — Альфа Авангард`, description: `Офіційний дилер ${b.name} у Харкові. ${b.line} ${b.address}. Тел. ${b.phones[0].number}.`, image: `brand-${b.slug}`, path: `brands/${b.slug}/` }) : {}
 }
 
 export default async function BrandPage({ params }: { params: Promise<{ slug: string }> }) {
