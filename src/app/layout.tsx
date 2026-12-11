@@ -38,6 +38,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="uk" className={onest.variable} data-scroll-behavior="smooth">
       <body className="site">
+        {/* вбудований браузер Telegram: позначити сторінку класом tg, щоб підправити лише там хедер */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(window.TelegramWebviewProxy||window.TelegramWebview||/Telegram/i.test(navigator.userAgent))document.documentElement.classList.add('tg')}catch(e){}" }} />
         <Motion />
         <Snow />
         <Header phone={SETTINGS.mainPhone} />

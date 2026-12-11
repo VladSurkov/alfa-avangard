@@ -505,3 +505,12 @@ a.tile:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(1
   .btn-lime::after { display: none; }
   a.tile:hover { transform: none; }
 }
+
+
+/* Лише вбудований браузер Telegram (клас tg ставить скрипт у layout.tsx):
+   там над хедером велика смуга під панель Telegram, і крізь напівпрозорий фон видно сторінку.
+   Робимо фон хедера суцільним. В інших браузерах нічого не змінюється. */
+@media (max-width: 620px) {
+  .tg .hdr { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 0 rgba(17,18,19,.06); }
+  .tg .hdr.is-open { background: transparent; box-shadow: none; }
+}
