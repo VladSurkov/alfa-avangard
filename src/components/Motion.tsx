@@ -61,7 +61,14 @@ export function Motion() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const els = [...document.querySelectorAll<HTMLElement>(REVEAL)]
-    const below = els.filter((el) => el.getBoundingClientRect().top > innerHeight * 0.92)
+    // ховаємо лише те, що нижче екрана і до чого справді можна доскролити:
+    // на великому екрані сторінка може вміститися майже вся, і блок біля краю ніколи б не з'явився
+    const line = innerHeight * 0.92
+    const canScroll = document.documentElement.scrollHeight - innerHeight - scrollY
+    const below = els.filter((el) => {
+      const top = el.getBoundingClientRect().top
+      return top > line && top - canScroll < line - 60
+    })
     below.forEach((el) => {
       const sibs = [...(el.parentElement?.children ?? [])].filter((c) => below.includes(c as HTMLElement))
       el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 70}ms`)
@@ -93,7 +100,15 @@ export function Motion() {
 
     below.forEach((el) => io.observe(el))
     counters.forEach((c) => io.observe(c))
-    return () => io.disconnect()
+    return () => {
+      io.disconnect()
+      // футер спільний для всіх сторінок: без цього після переходу він лишався б прозорим
+      below.forEach((el) => {
+        el.classList.remove('rv', 'rv-in')
+        el.style.removeProperty('--d')
+        el.removeEventListener('transitionend', done)
+      })
+    }
   }, [path])
 
   return <div id="scroll-progress" aria-hidden="true" />
