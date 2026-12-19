@@ -3,6 +3,7 @@ import { PERKS, SERVICES } from '@/content/site'
 import { bg, PHOTOS } from '@/content/photos'
 import { BRANDS, FAQ, SETTINGS, buildCenters } from '@/content/data'
 import { placeholder, tel } from '@/lib/format'
+import { BrandStrip } from '@/components/BrandStrip'
 import { BrandCard, SecHead } from '@/components/Cards'
 import { CallButton } from '@/components/Call'
 import { TodayRow } from '@/components/OpenStatus'
@@ -54,7 +55,7 @@ export default function HomePage() {
       <section className="sec" id="brands">
         <div className="wrap">
           <SecHead eyebrow="Бренди" title="Знайдіть свій автомобіль"><p>Гортайте вбік — кожен бренд має власний автоцентр, сервіс і команду.</p></SecHead>
-          <div className="bstrip">{BRANDS.map((b) => <BrandCard key={b.slug} b={b} photo={PHOTOS.home.brands[b.slug]} />)}</div>
+          <BrandStrip>{BRANDS.map((b) => <BrandCard key={b.slug} b={b} photo={PHOTOS.home.brands[b.slug]} />)}</BrandStrip>
         </div>
       </section>
 
