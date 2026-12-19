@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { PERKS, SERVICES } from '@/content/site'
 import { bg, PHOTOS } from '@/content/photos'
-import { BRANDS, FAQ, SETTINGS, buildCenters } from '@/content/data'
+import { BRANDS, FAQ, SETTINGS, buildCenters, buildToday } from '@/content/data'
 import { placeholder, tel } from '@/lib/format'
 import { BrandStrip } from '@/components/BrandStrip'
 import { BrandCard, SecHead } from '@/components/Cards'
@@ -42,7 +42,7 @@ export default function HomePage() {
           <div className="tile h-open pop">
             <div className="top-row"><b style={{ fontSize: 18 }}>Сьогодні</b><Icon name="clock" /></div>
             <div className="lst">
-              {centers.map((c) => <TodayRow key={c.address} label={c.brands.join(' · ')} hours={c.hours} />)}
+              {buildToday().map((t) => <TodayRow key={t.label} label={t.label} hours={t.hours} />)}
             </div>
           </div>
           <Link href="/services#testdrive" className="tile photo h-test pop">

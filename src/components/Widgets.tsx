@@ -29,8 +29,8 @@ export type Center = {
   address: string
   brands: string[]
   phones: { brand: string; label: string; number: string }[]
-  week: string
-  sat: string
+  weeks: { time: string; brands: string }[]
+  sats: { time: string; brands: string }[]
   firstBrand: string
 }
 
@@ -54,8 +54,8 @@ export function Contacts({ centers }: { centers: Center[] }) {
           {c.phones.map((p) => (
             <div className="kv" key={p.brand + p.label + p.number}><span>{p.brand} · {p.label}</span><a href={tel(p.number)}>{p.number}</a></div>
           ))}
-          <div className="kv"><span>Пн–Пт</span><b>{c.week}</b></div>
-          <div className="kv"><span>Субота</span><b>{c.sat}</b></div>
+          {c.weeks.map((h) => <div className="kv" key={h.time}><span>Пн–Пт{h.brands && ` · ${h.brands}`}</span><b>{h.time}</b></div>)}
+          {c.sats.map((h) => <div className="kv" key={h.time}><span>Субота{h.brands && ` · ${h.brands}`}</span><b>{h.time}</b></div>)}
           <div style={{ display: 'flex', gap: 8, marginTop: 'auto', paddingTop: 24, flexWrap: 'wrap' }}>
             <a className="btn btn-lime" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`}><Icon name="navigation-arrow" /> Маршрут</a>
             <CallButton phone={c.phones[0]?.number} className="btn btn-glass"><Icon name="phone" /> Зателефонувати</CallButton>

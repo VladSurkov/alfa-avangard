@@ -56,12 +56,12 @@ export const BRANDS: Brand[] = [
     line: 'Паризька розкіш для тих, хто цінує деталі.', address: 'Аерокосмічний проспект, 314-Б',
     site: 'https://ds.kh.ua/', email: 'ds@ds.kh.ua',
     phones: [{ label: 'Продаж', number: '(068) 766-55-77' }, { label: 'Сервіс', number: '(068) 766-55-88' }],
-    weekFrom: 9, weekTo: 17, satFrom: 9, satTo: 16 },
+    weekFrom: 9, weekTo: 17, satFrom: 10, satTo: 15 },
   { slug: 'jeep', name: 'Jeep', logo: LOGO('Jeep-D31DalCU.svg'),
     line: 'Свобода їхати туди, де закінчується асфальт.', address: 'Аерокосмічний проспект, 314-Б',
     site: 'https://jeep-kharkiv.com.ua/', email: 'info@jeep-kharkiv.com.ua',
     phones: [{ label: 'Продаж і Сервіс', number: '(067) 006-70-67' }],
-    weekFrom: 9, weekTo: 18, satFrom: 9, satTo: 16 },
+    weekFrom: 9, weekTo: 17, satFrom: 10, satTo: 15 },
 ]
 
 export const FAQ = [
@@ -76,6 +76,26 @@ export const FAQ = [
 export const brandShort = (b: Brand) => b.short || b.name
 export const getBrand = (slug: string) => BRANDS.find((b) => b.slug === slug)
 
+/** Графік автоцентру: один рядок, якщо в усіх брендів однаково, інакше — окремо за брендами */
+function splitHours(list: Brand[], time: (b: Brand) => string) {
+  const map = new Map<string, string[]>()
+  for (const b of list) map.set(time(b), [...(map.get(time(b)) ?? []), brandShort(b)])
+  return [...map.entries()].map(([t, names]) => ({ time: t, brands: map.size > 1 ? names.join(', ') : '' }))
+}
+
+/** Бренди з однаковою адресою і графіком — рядки плитки «Сьогодні» на головній */
+export function buildToday() {
+  const map = new Map<string, Brand[]>()
+  for (const b of BRANDS) {
+    const key = [b.address, b.weekFrom, b.weekTo, b.satFrom, b.satTo].join('|')
+    map.set(key, [...(map.get(key) ?? []), b])
+  }
+  return [...map.values()].map((list) => ({
+    label: list.map(brandShort).join(' · '),
+    hours: { weekFrom: list[0].weekFrom, weekTo: list[0].weekTo, satFrom: list[0].satFrom, satTo: list[0].satTo },
+  }))
+}
+
 /** Групує бренди за адресою → автоцентри */
 export function buildCenters() {
   const map = new Map<string, Brand[]>()
@@ -85,8 +105,7 @@ export function buildCenters() {
     brands: list.map(brandShort),
     firstBrand: brandShort(list[0]),
     phones: list.flatMap((b) => b.phones.map((p) => ({ brand: brandShort(b), label: p.label, number: p.number }))),
-    week: `${list[0].weekFrom}:00–${list[0].weekTo}:00`,
-    sat: `${list[0].satFrom}:00–${list[0].satTo}:00`,
-    hours: { weekFrom: list[0].weekFrom, weekTo: list[0].weekTo, satFrom: list[0].satFrom, satTo: list[0].satTo },
+    weeks: splitHours(list, (b) => `${b.weekFrom}:00–${b.weekTo}:00`),
+    sats: splitHours(list, (b) => `${b.satFrom}:00–${b.satTo}:00`),
   }))
 }
